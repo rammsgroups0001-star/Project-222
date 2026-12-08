@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RAMMS GROUPS // AI EXPRESSION ENGINE v5.0</title>
+  <title>NEUROSENSE AI // BIOMETRIC AFFECTIVE ENGINE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090D;
-      --panel: rgba(13, 17, 26, 0.86);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #06080C;
+      --panel: rgba(11, 15, 24, 0.88);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #38BDF8;
       --gold: #E2B857;
-      --cyan: #38BDF8;
       --emerald: #10B981;
       --rose: #F43F5E;
       --amber: #F59E0B;
       --violet: #A855F7;
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --active-accent: #38BDF8;
     }
 
     * {
@@ -45,7 +44,7 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, #111827 0%, #07090D 100%);
+      background: #06080C;
     }
 
     #videoEl {
@@ -56,7 +55,6 @@
       object-fit: cover;
       transform: scaleX(-1);
       z-index: 1;
-      filter: contrast(1.04) saturate(1.05);
     }
 
     #videoEl.unmirrored {
@@ -72,21 +70,12 @@
       pointer-events: none;
     }
 
-    /* Subtle Vignette */
-    .vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      background: radial-gradient(circle at center, transparent 52%, rgba(7, 9, 13, 0.72) 100%);
-    }
-
-    /* Startup Splash */
+    /* Splash Screen */
     #bootOverlay {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: radial-gradient(circle at center, #111625 0%, #07090D 100%);
+      background: radial-gradient(circle at center, #0F172A 0%, #06080C 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -98,10 +87,10 @@
     .boot-chip {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 2.2px;
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      letter-spacing: 2px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 6px 16px;
       border-radius: 99px;
       margin-bottom: 14px;
@@ -127,39 +116,32 @@
       padding: 15px 36px;
       border-radius: 10px;
       border: none;
-      background: linear-gradient(135deg, #E2B857 0%, #C5932A 100%);
-      color: #07090D;
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      color: #06080C;
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 1.5px;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(226, 184, 87, 0.28);
-      transition: transform 0.15s ease;
-    }
-
-    #startBtn:active {
-      transform: scale(0.97);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.28);
     }
 
     /* Top Header */
     .top-hud {
       position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
+      top: 12px;
+      left: 14px;
+      right: 14px;
       z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       background: var(--panel);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 14px;
+      padding: 9px 14px;
+      border-radius: 12px;
     }
 
     .brand-wrap {
@@ -168,18 +150,18 @@
       gap: 10px;
     }
 
-    .pulse-dot {
+    .live-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
     }
 
     .brand-name {
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
     }
 
     .brand-sub {
@@ -191,111 +173,174 @@
     .top-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .badge-pill {
       font-size: 10px;
       font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
     }
 
     .badge-live {
       color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: rgba(16, 185, 129, 0.45);
       background: rgba(16, 185, 129, 0.12);
     }
 
-    /* Right Telemetry Card */
-    .telemetry-dock {
+    /* Left Biometric Kinematics & Live Oscilloscope Panel */
+    .left-telemetry {
       position: absolute;
-      top: 76px;
-      right: 16px;
-      width: 315px;
-      max-width: calc(100vw - 32px);
+      top: 70px;
+      left: 14px;
+      width: 245px;
       z-index: 20;
       background: var(--panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      gap: 10px;
     }
 
-    .dock-header {
+    .panel-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pose-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .pose-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pose-lbl {
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    #waveCanvas {
+      width: 100%;
+      height: 54px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+    }
+
+    .facs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .facs-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9.5px;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: 1px;
+      font-size: 9px;
+      color: #CBD5E1;
     }
 
-    .voice-indicator {
+    .facs-mini-track {
+      width: 90px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .facs-mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Right Emotion Telemetry Dock */
+    .telemetry-dock {
+      position: absolute;
+      top: 70px;
+      right: 14px;
+      width: 295px;
+      z-index: 20;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--cyan);
-    }
-
-    .voice-indicator.speaking {
-      color: var(--emerald);
+      flex-direction: column;
+      gap: 10px;
     }
 
     .hero-mood-card {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--active-accent);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border: 1.5px solid var(--accent);
+      border-radius: 11px;
+      padding: 10px 12px;
       text-align: center;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.08);
+      transition: border-color 0.15s ease;
     }
 
     .hero-emoji {
-      font-size: 28px;
+      font-size: 26px;
       line-height: 1.1;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .hero-mood-label {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--active-accent);
+      letter-spacing: 0.6px;
+      color: var(--accent);
     }
 
     .hero-mood-desc {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .bars-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .bar-item {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .bar-top {
       display: flex;
       justify-content: space-between;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       color: #CBD5E1;
     }
@@ -312,56 +357,15 @@
       height: 100%;
       width: 0%;
       border-radius: 99px;
-      transition: width 0.16s ease-out;
+      transition: width 0.09s linear;
     }
 
-    /* Voice Speed & Controls Box */
-    .audio-panel {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .audio-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 9px;
-      color: var(--muted);
-    }
-
-    .speed-group {
-      display: flex;
-      gap: 5px;
-    }
-
-    .speed-btn {
-      flex: 1;
-      padding: 5px 4px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .speed-btn.active {
-      border-color: var(--gold);
-      background: rgba(226, 184, 87, 0.18);
-      color: var(--gold);
-    }
-
-    /* Bottom Dock */
+    /* Bottom Action Bar */
     .bottom-hud {
       position: absolute;
-      bottom: 14px;
-      left: 16px;
-      right: 16px;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
       z-index: 20;
       display: flex;
       justify-content: space-between;
@@ -369,11 +373,9 @@
       flex-wrap: wrap;
       gap: 8px;
       background: var(--panel);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 14px;
+      padding: 8px 14px;
+      border-radius: 12px;
     }
 
     .status-line {
@@ -389,20 +391,15 @@
     }
 
     .hud-btn {
-      padding: 7px 11px;
-      border-radius: 7px;
+      padding: 6px 10px;
+      border-radius: 6px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.07);
       color: var(--text);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .hud-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
     }
 
     .hud-btn.primary {
@@ -417,20 +414,22 @@
       color: #6EE7B7;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
+      .left-telemetry {
+        display: none;
+      }
       .telemetry-dock {
         top: auto;
-        bottom: 66px;
+        bottom: 62px;
         right: 12px;
         left: 12px;
         width: auto;
-        padding: 10px;
-        gap: 8px;
+        padding: 9px;
       }
       .bars-list {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 6px 10px;
+        gap: 5px 10px;
       }
     }
   </style>
@@ -439,73 +438,107 @@
   <div class="app-shell">
     <!-- Boot Screen -->
     <div id="bootOverlay">
-      <div class="boot-chip">52-MUSCLE 3D BLENDSHAPE ENGINE</div>
-      <h1 class="boot-title">RAMMS GROUPS <span style="color:#E2B857;">EXPRESSION AI v5.0</span></h1>
+      <div class="boot-chip">REAL-TIME COMPUTER VISION &amp; AFFECTIVE AI</div>
+      <h1 class="boot-title">NEUROSENSE <span style="color:#38BDF8;">BIOMETRIC ENGINE</span></h1>
       <p class="boot-sub">
-        Zero-Fake-Mood 3D Facial Telemetry with Auto-Baseline Calibration, Phone-Gaze Compensation &amp; Crystal-Clear Voice Synthesis.
+        468-Point 3D Facial Mesh Topology, Head Kinematics &amp; Live Facial Action Coding System (FACS) Muscle Telemetry.
       </p>
-      <button id="startBtn">ACTIVATE AI CAMERA &amp; VOICE</button>
+      <button id="startBtn">LAUNCH LIVE TELEMETRY</button>
     </div>
 
     <video id="videoEl" playsinline muted></video>
     <canvas id="hudCanvas"></canvas>
-    <div class="vignette"></div>
 
     <!-- Top Header -->
     <header class="top-hud">
       <div class="brand-wrap">
-        <div class="pulse-dot"></div>
+        <div class="live-dot"></div>
         <div>
-          <div class="brand-name">RAMMS GROUPS // <span style="color:#E2B857;">AI EXPRESSION ENGINE v5.0</span></div>
-          <div id="calStatus" class="brand-sub">3D BLENDSHAPE CALIBRATION // READY</div>
+          <div class="brand-name">NEUROSENSE AI // <span style="color:#38BDF8;">BIOMETRIC AFFECTIVE ENGINE</span></div>
+          <div id="calStatus" class="brand-sub">468-NODE 3D TOPOLOGY // REAL-TIME FACS STREAM</div>
         </div>
       </div>
 
       <div class="top-badges">
-        <span id="faceBadge" class="badge-pill badge-live">SCANNING FACE</span>
+        <span id="faceBadge" class="badge-pill badge-live">SCANNING</span>
         <span id="fpsBadge" class="badge-pill">60 FPS</span>
       </div>
     </header>
 
-    <!-- Right Telemetry HUD -->
+    <!-- Left Live Kinematics & Waveform Proof -->
+    <aside class="left-telemetry">
+      <div class="panel-tag">
+        <span>HEAD KINEMATICS</span>
+        <span style="color:#10B981;">LIVE</span>
+      </div>
+
+      <div class="pose-grid">
+        <div class="pose-box">
+          <div id="yawVal" class="pose-val">0°</div>
+          <div class="pose-lbl">YAW</div>
+        </div>
+        <div class="pose-box">
+          <div id="pitchVal" class="pose-val">0°</div>
+          <div class="pose-lbl">PITCH</div>
+        </div>
+        <div class="pose-box">
+          <div id="blinkVal" class="pose-val">0</div>
+          <div class="pose-lbl">BLINKS</div>
+        </div>
+      </div>
+
+      <div class="panel-tag">
+        <span>EMOTIONAL VALENCE WAVE</span>
+        <span id="valenceVal">0.00</span>
+      </div>
+      <canvas id="waveCanvas" width="220" height="54"></canvas>
+
+      <div class="panel-tag"><span>RAW MUSCLE ACTIVATION</span></div>
+      <div class="facs-list">
+        <div class="facs-row">
+          <span>ZYGOMATIC (SMILE)</span>
+          <div class="facs-mini-track"><div id="mSmile" class="facs-mini-fill"></div></div>
+        </div>
+        <div class="facs-row">
+          <span>CORRUGATOR (BROW)</span>
+          <div class="facs-mini-track"><div id="mBrow" class="facs-mini-fill"></div></div>
+        </div>
+        <div class="facs-row">
+          <span>OCULAR APERTURE</span>
+          <div class="facs-mini-track"><div id="mEye" class="facs-mini-fill"></div></div>
+        </div>
+        <div class="facs-row">
+          <span>JAW KINEMATICS</span>
+          <div class="facs-mini-track"><div id="mJaw" class="facs-mini-fill"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Emotion Telemetry Dock -->
     <aside class="telemetry-dock">
-      <div class="dock-header">
-        <span>3D MUSCLE TELEMETRY</span>
-        <span id="voiceStatusTag" class="voice-indicator">● AUDIO READY</span>
+      <div class="panel-tag">
+        <span>REAL-TIME EMOTION MATRIX</span>
+        <span id="voiceTag" style="color:#10B981;">● AUDIO ON</span>
       </div>
 
       <div id="heroMoodCard" class="hero-mood-card">
         <div id="heroEmoji" class="hero-emoji">😌</div>
         <div id="heroMoodLabel" class="hero-mood-label">NEUTRAL / CALM</div>
-        <div id="heroMoodDesc" class="hero-mood-desc">Relaxed baseline state (96%)</div>
+        <div id="heroMoodDesc" class="hero-mood-desc">Awaiting live facial input...</div>
       </div>
 
       <div id="barsContainer" class="bars-list"></div>
-
-      <!-- Clear Voice Speed & Test Controls -->
-      <div class="audio-panel">
-        <div class="audio-meta">
-          <span id="voiceNameLabel">VOICE: DEFAULT CLEAR</span>
-          <span>SPEECH PACE</span>
-        </div>
-        <div class="speed-group">
-          <button class="speed-btn" data-rate="0.75">0.75x SLOW</button>
-          <button class="speed-btn active" data-rate="0.86">0.86x CLEAR</button>
-          <button class="speed-btn" data-rate="1.0">1.0x FAST</button>
-          <button id="testVoiceBtn" class="speed-btn" style="color:#38BDF8; border-color:rgba(56,189,248,0.4);">TEST</button>
-        </div>
-      </div>
     </aside>
 
     <!-- Bottom Action Bar -->
     <footer class="bottom-hud">
-      <div id="bottomStatus" class="status-line">LIVE STATUS: NEUTRAL / CALM (96%)</div>
+      <div id="bottomStatus" class="status-line">STATUS: READY // 468 LANDMARKS ACTIVE</div>
 
       <div class="btn-row">
-        <button id="recalBtn" class="hud-btn primary">RE-CALIBRATE</button>
+        <button id="meshModeBtn" class="hud-btn primary">MESH: FULL 3D</button>
+        <button id="recalBtn" class="hud-btn">ZERO-CALIBRATE</button>
         <button id="voiceToggleBtn" class="hud-btn active-green">VOICE: ON</button>
-        <button id="changeVoiceBtn" class="hud-btn">CHANGE VOICE</button>
-        <button id="meshToggleBtn" class="hud-btn">MESH: ON</button>
+        <button id="testVoiceBtn" class="hud-btn">TEST AUDIO</button>
         <button id="switchCamBtn" class="hud-btn">SWITCH CAM</button>
       </div>
     </footer>
@@ -515,423 +548,402 @@
     import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 
     const MOODS = [
-      {
-        id: 'NEUTRAL',
-        label: 'NEUTRAL / CALM',
-        emoji: '😌',
-        color: '#38BDF8',
-        speech: 'Neutral and calm expression detected.',
-      },
-      {
-        id: 'HAPPY',
-        label: 'HAPPY / SMILING',
-        emoji: '😄',
-        color: '#10B981',
-        speech: 'Happy and smiling expression detected.',
-      },
-      {
-        id: 'SAD',
-        label: 'SAD / UPSET',
-        emoji: '😔',
-        color: '#60A5FA',
-        speech: 'Sad or upset expression detected.',
-      },
-      {
-        id: 'ANGRY',
-        label: 'ANGRY / SERIOUS',
-        emoji: '😠',
-        color: '#F43F5E',
-        speech: 'Angry or serious expression detected.',
-      },
-      {
-        id: 'SURPRISED',
-        label: 'SURPRISED / SHOCKED',
-        emoji: '😲',
-        color: '#F59E0B',
-        speech: 'Surprised or shocked expression detected.',
-      },
-      {
-        id: 'SLEEPY',
-        label: 'SLEEPY / TIRED',
-        emoji: '😴',
-        color: '#A855F7',
-        speech: 'Sleepy or tired expression detected.',
-      },
-      {
-        id: 'CONFUSED',
-        label: 'CONFUSED / THINKING',
-        emoji: '🤔',
-        color: '#E2B857',
-        speech: 'Confused or thinking expression detected.',
-      },
+      { id: 'NEUTRAL', label: 'NEUTRAL / CALM', emoji: '😌', color: '#38BDF8', speech: 'Neutral and calm.' },
+      { id: 'HAPPY', label: 'HAPPY / SMILING', emoji: '😄', color: '#10B981', speech: 'Happy and smiling.' },
+      { id: 'SURPRISED', label: 'SURPRISED / SHOCKED', emoji: '😲', color: '#F59E0B', speech: 'Surprised expression.' },
+      { id: 'ANGRY', label: 'ANGRY / SERIOUS', emoji: '😠', color: '#F43F5E', speech: 'Angry or serious expression.' },
+      { id: 'SAD', label: 'SAD / UPSET', emoji: '😔', color: '#60A5FA', speech: 'Sad or upset expression.' },
+      { id: 'CONFUSED', label: 'CONFUSED / THINKING', emoji: '🤔', color: '#E2B857', speech: 'Thinking or confused.' },
+      { id: 'SLEEPY', label: 'SLEEPY / TIRED', emoji: '😴', color: '#A855F7', speech: 'Tired or sleepy.' },
     ];
+
+    const MESH_MODES = ['FULL 3D', 'CONTOUR', 'OFF'];
 
     const state = {
       running: false,
       facingMode: 'user',
-      showMesh: true,
+      meshModeIdx: 0,
       voiceEnabled: true,
-      speechRate: 0.86,
-      voices: [],
-      voiceIdx: 0,
+      selectedVoice: null,
       lastSpokenMood: '',
       lastSpokenTime: 0,
       candidateMood: 'NEUTRAL',
       candidateFrames: 0,
       confirmedMood: 'NEUTRAL',
-      smoothedScores: {
-        NEUTRAL: 95,
+      scores: {
+        NEUTRAL: 60,
         HAPPY: 0,
-        SAD: 0,
-        ANGRY: 0,
         SURPRISED: 0,
-        SLEEPY: 0,
+        ANGRY: 0,
+        SAD: 0,
         CONFUSED: 0,
+        SLEEPY: 0,
       },
-      // Auto-calibration resting baseline
-      calibratingFrames: 24,
-      baselineAccum: {},
+      calFrames: 12,
+      baseAccum: {},
       baseline: {},
-      sleepyHoldFrames: 0,
+      blinkCount: 0,
+      wasBlinking: false,
+      sleepFrames: 0,
+      waveHistory: new Array(55).fill(0),
+      latestLandmarks: null,
+      activeColor: '#38BDF8',
     };
 
     const videoEl = document.getElementById('videoEl');
     const hudCanvas = document.getElementById('hudCanvas');
-    const hudCtx = hudCanvas.getContext('2d');
+    const hudCtx = hudCanvas.getContext('2d', { desynchronized: true });
+    const waveCanvas = document.getElementById('waveCanvas');
+    const waveCtx = waveCanvas.getContext('2d');
+
     const bootOverlay = document.getElementById('bootOverlay');
     const startBtn = document.getElementById('startBtn');
-    const calStatus = document.getElementById('calStatus');
     const faceBadge = document.getElementById('faceBadge');
     const fpsBadge = document.getElementById('fpsBadge');
-    const voiceStatusTag = document.getElementById('voiceStatusTag');
     const heroMoodCard = document.getElementById('heroMoodCard');
     const heroEmoji = document.getElementById('heroEmoji');
     const heroMoodLabel = document.getElementById('heroMoodLabel');
     const heroMoodDesc = document.getElementById('heroMoodDesc');
     const barsContainer = document.getElementById('barsContainer');
     const bottomStatus = document.getElementById('bottomStatus');
-    const voiceNameLabel = document.getElementById('voiceNameLabel');
+    const voiceTag = document.getElementById('voiceTag');
 
-    // Build Progress Bars
+    const yawVal = document.getElementById('yawVal');
+    const pitchVal = document.getElementById('pitchVal');
+    const blinkVal = document.getElementById('blinkVal');
+    const valenceVal = document.getElementById('valenceVal');
+    const mSmile = document.getElementById('mSmile');
+    const mBrow = document.getElementById('mBrow');
+    const mEye = document.getElementById('mEye');
+    const mJaw = document.getElementById('mJaw');
+
+    // Build Mood Bars
     const barFills = {};
     const barVals = {};
     MOODS.forEach((m) => {
-      const item = document.createElement('div');
-      item.className = 'bar-item';
-      item.innerHTML = `
+      const div = document.createElement('div');
+      div.className = 'bar-item';
+      div.innerHTML = `
         <div class="bar-top">
           <span>${m.label}</span>
-          <span id="val_${m.id}">0%</span>
+          <span id="v_${m.id}">0%</span>
         </div>
         <div class="bar-track">
-          <div id="fill_${m.id}" class="bar-fill" style="background:${m.color};"></div>
+          <div id="f_${m.id}" class="bar-fill" style="background:${m.color};"></div>
         </div>
       `;
-      barsContainer.appendChild(item);
-      barFills[m.id] = document.getElementById(`fill_${m.id}`);
-      barVals[m.id] = document.getElementById(`val_${m.id}`);
+      barsContainer.appendChild(div);
+      barFills[m.id] = document.getElementById(`f_${m.id}`);
+      barVals[m.id] = document.getElementById(`v_${m.id}`);
     });
 
-    // Clear, Natural Voice Loader
-    function loadClearVoices() {
+    // Clear Voice Setup
+    function pickBestVoice() {
       if (!('speechSynthesis' in window)) return;
-      const all = window.speechSynthesis.getVoices();
-      if (!all.length) return;
-
-      const enVoices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
-      const pool = enVoices.length ? enVoices : all;
-
-      // Rank clearest natural voices first
-      const scoreVoice = (v) => {
-        const n = v.name.toLowerCase();
-        let s = 0;
-        if (n.includes('natural')) s += 50;
-        if (n.includes('google')) s += 40;
-        if (n.includes('aria') || n.includes('jenny') || n.includes('neerja') || n.includes('samantha')) s += 35;
-        if (n.includes('microsoft')) s += 20;
-        if (v.localService) s += 10;
-        return s;
-      };
-
-      pool.sort((a, b) => scoreVoice(b) - scoreVoice(a));
-      state.voices = pool;
-      state.voiceIdx = 0;
-      updateVoiceLabel();
+      const list = window.speechSynthesis.getVoices();
+      if (!list.length) return;
+      state.selectedVoice =
+        list.find((v) => /natural|google|aria|jenny|neerja|samantha/i.test(v.name) && v.lang.startsWith('en')) ||
+        list.find((v) => v.lang.startsWith('en')) ||
+        list[0];
     }
-
-    function updateVoiceLabel() {
-      if (!state.voices.length) {
-        voiceNameLabel.textContent = 'VOICE: SYSTEM CLEAR';
-        return;
-      }
-      const shortName = state.voices[state.voiceIdx].name
-        .replace(/Microsoft |Google |English |\(.*?\)/g, '')
-        .trim()
-        .slice(0, 18);
-      voiceNameLabel.textContent = `VOICE: ${shortName.toUpperCase()}`;
-    }
-
     if ('speechSynthesis' in window) {
-      loadClearVoices();
-      window.speechSynthesis.onvoiceschanged = loadClearVoices;
+      pickBestVoice();
+      window.speechSynthesis.onvoiceschanged = pickBestVoice;
     }
 
-    function speakClear(text, force = false) {
+    function speakText(text, interrupt = false) {
       if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
-      if (!force && window.speechSynthesis.speaking) return;
+      if (!interrupt && window.speechSynthesis.speaking) return;
+      if (interrupt) window.speechSynthesis.cancel();
 
-      if (force) {
-        window.speechSynthesis.cancel();
-      }
-
-      const utter = new SpeechSynthesisUtterance(text);
-      if (state.voices.length) {
-        utter.voice = state.voices[state.voiceIdx];
-      }
-      utter.rate = state.speechRate;
-      utter.pitch = 1.0;
-      utter.volume = 1.0;
-
-      utter.onstart = () => {
-        voiceStatusTag.textContent = '● SPEAKING CLEARLY...';
-        voiceStatusTag.classList.add('speaking');
+      const u = new SpeechSynthesisUtterance(text);
+      if (state.selectedVoice) u.voice = state.selectedVoice;
+      u.rate = 0.94;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      u.onstart = () => {
+        voiceTag.textContent = '● SPEAKING...';
       };
-      utter.onend = () => {
-        voiceStatusTag.textContent = '● AUDIO READY';
-        voiceStatusTag.classList.remove('speaking');
+      u.onend = () => {
+        voiceTag.textContent = state.voiceEnabled ? '● AUDIO ON' : '● MUTED';
       };
-      utter.onerror = () => {
-        voiceStatusTag.textContent = '● AUDIO READY';
-        voiceStatusTag.classList.remove('speaking');
-      };
-
-      window.speechSynthesis.speak(utter);
+      window.speechSynthesis.speak(u);
     }
 
-    // Speed buttons
-    document.querySelectorAll('.speed-btn[data-rate]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.speed-btn[data-rate]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.speechRate = parseFloat(btn.dataset.rate);
-        speakClear(`Voice speed set to ${state.speechRate} times.`, true);
-      });
+    document.getElementById('meshModeBtn').addEventListener('click', (e) => {
+      state.meshModeIdx = (state.meshModeIdx + 1) % MESH_MODES.length;
+      e.target.textContent = `MESH: ${MESH_MODES[state.meshModeIdx]}`;
     });
 
-    document.getElementById('testVoiceBtn').addEventListener('click', () => {
-      speakClear('Ramms Groups AI Expression Engine audio is clear and calibrated.', true);
+    function triggerZeroCal() {
+      state.calFrames = 12;
+      state.baseAccum = {};
+      state.baseline = {};
+    }
+
+    document.getElementById('recalBtn').addEventListener('click', () => {
+      triggerZeroCal();
+      speakText('Baseline calibrated.', true);
     });
 
     document.getElementById('voiceToggleBtn').addEventListener('click', (e) => {
       state.voiceEnabled = !state.voiceEnabled;
       e.target.textContent = state.voiceEnabled ? 'VOICE: ON' : 'VOICE: OFF';
       e.target.classList.toggle('active-green', state.voiceEnabled);
+      voiceTag.textContent = state.voiceEnabled ? '● AUDIO ON' : '● MUTED';
       if (!state.voiceEnabled && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-      } else {
-        speakClear('Voice feedback enabled.', true);
       }
     });
 
-    document.getElementById('changeVoiceBtn').addEventListener('click', () => {
-      if (!state.voices.length) return;
-      state.voiceIdx = (state.voiceIdx + 1) % state.voices.length;
-      updateVoiceLabel();
-      speakClear('Voice profile updated.', true);
-    });
-
-    document.getElementById('meshToggleBtn').addEventListener('click', (e) => {
-      state.showMesh = !state.showMesh;
-      e.target.textContent = state.showMesh ? 'MESH: ON' : 'MESH: OFF';
-    });
-
-    function triggerRecalibration() {
-      state.calibratingFrames = 24;
-      state.baselineAccum = {};
-      state.baseline = {};
-      calStatus.textContent = 'CALIBRATING NEUTRAL FACE... HOLD STILL (1s)';
-      calStatus.style.color = '#E2B857';
-    }
-
-    document.getElementById('recalBtn').addEventListener('click', () => {
-      triggerRecalibration();
-      speakClear('Recalibrating neutral facial baseline.', true);
+    document.getElementById('testVoiceBtn').addEventListener('click', () => {
+      speakText('Biometric affective telemetry voice is clear and synchronized.', true);
     });
 
     let faceLandmarker = null;
-    let currentStream = null;
+    let stream = null;
 
-    async function startCamera() {
-      if (currentStream) {
-        currentStream.getTracks().forEach((t) => t.stop());
-      }
-      currentStream = await navigator.mediaDevices.getUserMedia({
+    async function initCamera() {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      // 320x240 input keeps GPU upload ultra-fast (50-60 FPS even on tablets)
+      stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: state.facingMode,
-          width: { ideal: 640 },
-          height: { ideal: 480 },
+          width: { ideal: 320 },
+          height: { ideal: 240 },
           frameRate: { ideal: 60 },
         },
         audio: false,
       });
-      videoEl.srcObject = currentStream;
+      videoEl.srcObject = stream;
       videoEl.classList.toggle('unmirrored', state.facingMode !== 'user');
       await videoEl.play();
     }
 
     document.getElementById('switchCamBtn').addEventListener('click', async () => {
       state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
-      await startCamera();
-      triggerRecalibration();
+      await initCamera();
+      triggerZeroCal();
     });
 
-    function resizeCanvas() {
+    function resizeHud() {
       hudCanvas.width = window.innerWidth;
       hudCanvas.height = window.innerHeight;
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    resizeHud();
+    window.addEventListener('resize', resizeHud);
 
-    // Accurate 3D Blendshape Expression Classifier (Zero Fake Moods)
-    function evaluateExpressions(categories) {
+    // Real-Time Responsive Blendshape Evaluator (Zero Artificial Lock)
+    function processTelemetry(categories, landmarks) {
       const b = {};
       for (let i = 0; i < categories.length; i++) {
         b[categories[i].categoryName] = categories[i].score;
       }
 
-      // Collect neutral baseline during first 24 frames
-      if (state.calibratingFrames > 0) {
+      if (state.calFrames > 0) {
         for (const k in b) {
-          state.baselineAccum[k] = (state.baselineAccum[k] || 0) + b[k];
+          state.baseAccum[k] = (state.baseAccum[k] || 0) + b[k];
         }
-        state.calibratingFrames--;
-        if (state.calibratingFrames === 0) {
-          for (const k in state.baselineAccum) {
-            state.baseline[k] = state.baselineAccum[k] / 24;
+        state.calFrames--;
+        if (state.calFrames === 0) {
+          for (const k in state.baseAccum) {
+            state.baseline[k] = state.baseAccum[k] / 12;
           }
-          calStatus.textContent = '3D BLENDSHAPE CALIBRATION // LOCKED (100%)';
-          calStatus.style.color = '#10B981';
         }
       }
 
-      const delta = (key) => Math.max(0, (b[key] || 0) - (state.baseline[key] || 0) * 0.75);
+      // Light 50% baseline subtraction so subtle expressions register immediately
+      const act = (k) => Math.max(0, (b[k] || 0) - (state.baseline[k] || 0) * 0.5);
 
-      const smile = (delta('mouthSmileLeft') + delta('mouthSmileRight')) * 0.5;
-      const cheekSq = (delta('cheekSquintLeft') + delta('cheekSquintRight')) * 0.5;
-      const frown = (delta('mouthFrownLeft') + delta('mouthFrownRight')) * 0.5;
-      const browInner = delta('browInnerUp');
-      const browDown = (delta('browDownLeft') + delta('browDownRight')) * 0.5;
-      const browOuterUp = (delta('browOuterUpLeft') + delta('browOuterUpRight')) * 0.5;
-      const browAsym = Math.abs((b.browOuterUpLeft || 0) - (b.browOuterUpRight || 0)) +
-                       Math.abs((b.browDownLeft || 0) - (b.browDownRight || 0));
-      const eyeWide = (delta('eyeWideLeft') + delta('eyeWideRight')) * 0.5;
-      const jawOpen = delta('jawOpen');
-      const lipPress = (delta('mouthPressLeft') + delta('mouthPressRight')) * 0.5;
-      const noseSneer = (delta('noseSneerLeft') + delta('noseSneerRight')) * 0.5;
-      const pucker = delta('mouthPucker') + (delta('mouthLeft') + delta('mouthRight')) * 0.5;
+      const smile = (act('mouthSmileLeft') + act('mouthSmileRight')) * 0.5;
+      const cheek = (act('cheekSquintLeft') + act('cheekSquintRight')) * 0.5;
+      const frown = (act('mouthFrownLeft') + act('mouthFrownRight')) * 0.5;
+      const browInner = act('browInnerUp');
+      const browDown = (act('browDownLeft') + act('browDownRight')) * 0.5;
+      const browOuter = (act('browOuterUpLeft') + act('browOuterUpRight')) * 0.5;
+      const browAsym =
+        Math.abs((b.browOuterUpLeft || 0) - (b.browOuterUpRight || 0)) +
+        Math.abs((b.browDownLeft || 0) - (b.browDownRight || 0));
+      const eyeWide = (act('eyeWideLeft') + act('eyeWideRight')) * 0.5;
+      const jawOpen = act('jawOpen');
+      const lipPress = (act('mouthPressLeft') + act('mouthPressRight')) * 0.5;
+      const noseSneer = (act('noseSneerLeft') + act('noseSneerRight')) * 0.5;
+      const pucker = act('mouthPucker');
 
-      // Phone-gaze compensation: looking down at a phone naturally lowers eyelids
-      const lookingDown = ((b.eyeLookDownLeft || 0) + (b.eyeLookDownRight || 0)) * 0.5;
-      const rawBlink = ((b.eyeBlinkLeft || 0) + (b.eyeBlinkRight || 0)) * 0.5;
-      const adjustedBlink = Math.max(0, rawBlink - lookingDown * 0.65);
+      // Blink & Eye Aperture
+      const blinkScore = ((b.eyeBlinkLeft || 0) + (b.eyeBlinkRight || 0)) * 0.5;
+      const lookDown = ((b.eyeLookDownLeft || 0) + (b.eyeLookDownRight || 0)) * 0.5;
+      const trueClosed = Math.max(0, blinkScore - lookDown * 0.55);
 
-      if (adjustedBlink > 0.50) {
-        state.sleepyHoldFrames++;
-      } else {
-        state.sleepyHoldFrames = Math.max(0, state.sleepyHoldFrames - 2);
+      if (trueClosed > 0.55 && !state.wasBlinking) {
+        state.wasBlinking = true;
+        state.blinkCount++;
+        blinkVal.textContent = state.blinkCount;
+      } else if (trueClosed < 0.35) {
+        state.wasBlinking = false;
       }
 
-      // Raw muscle activations (strict thresholds prevent false positives)
-      let happyRaw = smile > 0.16 ? (smile * 1.45 + cheekSq * 0.45) : 0;
-      let sadRaw = (smile < 0.14 && (frown > 0.14 || (browInner > 0.24 && frown > 0.08)))
-        ? (frown * 1.55 + browInner * 0.75)
-        : 0;
-      let angryRaw = (smile < 0.14 && (browDown > 0.18 || (browDown > 0.12 && (lipPress > 0.14 || noseSneer > 0.14))))
-        ? (browDown * 1.45 + lipPress * 0.65 + noseSneer * 0.65)
-        : 0;
-      let surprisedRaw = (eyeWide > 0.18 || (jawOpen > 0.28 && browOuterUp > 0.16))
-        ? (eyeWide * 1.3 + jawOpen * 0.95 + browOuterUp * 0.7)
-        : 0;
-      let sleepyRaw = (state.sleepyHoldFrames > 14 || (jawOpen > 0.52 && adjustedBlink > 0.28))
-        ? Math.min(1.0, (state.sleepyHoldFrames / 28) + (jawOpen > 0.52 ? 0.4 : 0))
-        : 0;
-      let confusedRaw = (smile < 0.14 && browDown < 0.22 && (browAsym > 0.20 || (browInner > 0.22 && pucker > 0.18)))
-        ? (browAsym * 1.35 + pucker * 0.8 + browInner * 0.45)
-        : 0;
+      if (trueClosed > 0.44) {
+        state.sleepFrames++;
+      } else {
+        state.sleepFrames = Math.max(0, state.sleepFrames - 2);
+      }
 
-      const maxActive = Math.max(happyRaw, sadRaw, angryRaw, surprisedRaw, sleepyRaw, confusedRaw);
+      // Update Left FACS Muscle Bars live
+      mSmile.style.width = `${Math.min(100, Math.round(smile * 160))}%`;
+      mBrow.style.width = `${Math.min(100, Math.round((browDown + browInner) * 140))}%`;
+      mEye.style.width = `${Math.min(100, Math.round((1 - trueClosed) * 100))}%`;
+      mJaw.style.width = `${Math.min(100, Math.round(jawOpen * 150))}%`;
 
-      // Neutral stays dominant unless a real facial expression is clearly made
-      let neutralRaw = maxActive < 0.24 ? (0.95 - maxActive * 1.2) : Math.max(0.05, 0.35 - maxActive * 0.4);
+      // Head Pose Yaw & Pitch
+      if (landmarks && landmarks.length) {
+        const lm = landmarks[0];
+        const midX = (lm[234].x + lm[454].x) * 0.5;
+        const faceW = Math.max(0.01, Math.abs(lm[454].x - lm[234].x));
+        const rawYaw = ((lm[1].x - midX) / faceW) * 120;
+        const yaw = Math.round(state.facingMode === 'user' ? -rawYaw : rawYaw);
 
-      const rawMap = {
+        const midY = (lm[10].y + lm[152].y) * 0.5;
+        const faceH = Math.max(0.01, Math.abs(lm[152].y - lm[10].y));
+        const pitch = Math.round(((lm[1].y - midY) / faceH) * 120);
+
+        yawVal.textContent = `${yaw > 0 ? '+' : ''}${yaw}°`;
+        pitchVal.textContent = `${pitch > 0 ? '+' : ''}${pitch}°`;
+      }
+
+      // Dynamic Emotion Scores (Never stuck at 98% Neutral)
+      const happyRaw = smile > 0.08 ? smile * 2.5 + cheek * 0.9 : 0;
+      const surprisedRaw =
+        eyeWide > 0.10 || (jawOpen > 0.18 && browOuter > 0.09)
+          ? eyeWide * 2.2 + jawOpen * 1.5 + browOuter * 1.3
+          : 0;
+      const angryRaw =
+        smile < 0.12 && (browDown > 0.11 || lipPress > 0.14 || noseSneer > 0.12)
+          ? browDown * 2.3 + lipPress * 1.0 + noseSneer * 1.1
+          : 0;
+      const sadRaw =
+        smile < 0.12 && (frown > 0.10 || (browInner > 0.16 && browDown < 0.15))
+          ? frown * 2.5 + browInner * 1.3
+          : 0;
+      const confusedRaw =
+        smile < 0.12 && (browAsym > 0.14 || pucker > 0.16)
+          ? browAsym * 2.1 + pucker * 1.3
+          : 0;
+      const sleepyRaw =
+        state.sleepFrames > 8 || (jawOpen > 0.45 && trueClosed > 0.22)
+          ? Math.min(1.4, state.sleepFrames / 16 + (jawOpen > 0.45 ? 0.5 : 0))
+          : 0;
+
+      const peakActive = Math.max(happyRaw, surprisedRaw, angryRaw, sadRaw, confusedRaw, sleepyRaw);
+      const neutralRaw = Math.max(0.08, 0.52 - peakActive * 0.75);
+
+      const rawScores = {
         NEUTRAL: neutralRaw,
         HAPPY: happyRaw,
-        SAD: sadRaw,
-        ANGRY: angryRaw,
         SURPRISED: surprisedRaw,
-        SLEEPY: sleepyRaw,
+        ANGRY: angryRaw,
+        SAD: sadRaw,
         CONFUSED: confusedRaw,
+        SLEEPY: sleepyRaw,
       };
 
-      // Normalize so bars reflect true relative confidence (never multiple 100% bars)
-      const total = Object.values(rawMap).reduce((a, c) => a + c, 0) || 1;
-      let bestId = 'NEUTRAL';
-      let bestPct = 0;
+      // Update Oscilloscope Waveform
+      const valence = Math.max(-1, Math.min(1, happyRaw * 0.9 + surprisedRaw * 0.4 - (angryRaw + sadRaw) * 0.8));
+      valenceVal.textContent = (valence >= 0 ? '+' : '') + valence.toFixed(2);
+      state.waveHistory.push(valence);
+      state.waveHistory.shift();
+      drawWaveform();
+
+      const sum = Object.values(rawScores).reduce((a, c) => a + c, 0) || 1;
+      let topId = 'NEUTRAL';
+      let topPct = 0;
 
       MOODS.forEach((m) => {
-        const targetPct = Math.min(99, Math.round((rawMap[m.id] / total) * 100));
-        state.smoothedScores[m.id] += 0.24 * (targetPct - state.smoothedScores[m.id]);
-        const displayPct = Math.round(state.smoothedScores[m.id]);
-        barFills[m.id].style.width = `${displayPct}%`;
-        barVals[m.id].textContent = `${displayPct}%`;
+        const target = Math.min(99, Math.round((rawScores[m.id] / sum) * 100));
+        // Fast 0.45 smoothing = instant real-time response
+        state.scores[m.id] += 0.45 * (target - state.scores[m.id]);
+        const val = Math.round(state.scores[m.id]);
+        barFills[m.id].style.width = `${val}%`;
+        barVals[m.id].textContent = `${val}%`;
 
-        if (displayPct > bestPct) {
-          bestPct = displayPct;
-          bestId = m.id;
+        if (val > topPct) {
+          topPct = val;
+          topId = m.id;
         }
       });
 
-      // 8-frame stability lock before changing main mood card & speaking
-      if (bestId === state.candidateMood) {
+      // 3-frame confirmation (snappy ~50ms transition)
+      if (topId === state.candidateMood) {
         state.candidateFrames++;
       } else {
-        state.candidateMood = bestId;
+        state.candidateMood = topId;
         state.candidateFrames = 1;
       }
 
-      if (state.candidateFrames >= 8 && state.confirmedMood !== bestId) {
-        state.confirmedMood = bestId;
-        const moodObj = MOODS.find((x) => x.id === bestId);
-        document.documentElement.style.setProperty('--active-accent', moodObj.color);
-        heroEmoji.textContent = moodObj.emoji;
-        heroMoodLabel.textContent = moodObj.label;
+      if (state.candidateFrames >= 3 && state.confirmedMood !== topId) {
+        state.confirmedMood = topId;
+        const mObj = MOODS.find((x) => x.id === topId);
+        state.activeColor = mObj.color;
+        document.documentElement.style.setProperty('--accent', mObj.color);
+        heroEmoji.textContent = mObj.emoji;
+        heroMoodLabel.textContent = mObj.label;
 
         const now = performance.now();
-        if (bestId !== 'NEUTRAL' && (state.lastSpokenMood !== bestId || now - state.lastSpokenTime > 4500)) {
-          state.lastSpokenMood = bestId;
+        if (topId !== 'NEUTRAL' && (state.lastSpokenMood !== topId || now - state.lastSpokenTime > 3800)) {
+          state.lastSpokenMood = topId;
           state.lastSpokenTime = now;
-          speakClear(moodObj.speech, false);
+          speakText(mObj.speech, false);
         }
       }
 
       const activeObj = MOODS.find((x) => x.id === state.confirmedMood);
-      const conf = Math.max(bestPct, Math.round(state.smoothedScores[state.confirmedMood]));
-      heroMoodDesc.textContent = `Verified 3D match (${conf}% confidence)`;
-      bottomStatus.textContent = `LIVE STATUS: ${activeObj.label} (${conf}%)`;
+      const conf = Math.round(state.scores[state.confirmedMood]);
+      heroMoodDesc.textContent = `Live FACS match (${conf}% dominance)`;
+      bottomStatus.textContent = `ACTIVE STATE: ${activeObj.label} (${conf}%) // 468 NODES LIVE`;
     }
 
-    // Draw Sleek Biometric Reticle & Facial Landmarks
-    function drawBiometricOverlay(landmarks, accentColor) {
+    function drawWaveform() {
+      const w = waveCanvas.width;
+      const h = waveCanvas.height;
+      waveCtx.clearRect(0, 0, w, h);
+
+      // Center grid line
+      waveCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+      waveCtx.lineWidth = 1;
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, h / 2);
+      waveCtx.lineTo(w, h / 2);
+      waveCtx.stroke();
+
+      waveCtx.strokeStyle = state.activeColor;
+      waveCtx.lineWidth = 2;
+      waveCtx.beginPath();
+      for (let i = 0; i < state.waveHistory.length; i++) {
+        const x = (i / (state.waveHistory.length - 1)) * w;
+        const y = h / 2 - state.waveHistory[i] * (h * 0.42);
+        if (i === 0) waveCtx.moveTo(x, y);
+        else waveCtx.lineTo(x, y);
+      }
+      waveCtx.stroke();
+    }
+
+    // Ultra-Fast 60FPS 3D Face Mesh & Biometric Reticle Renderer
+    function renderFaceOverlay() {
       const W = hudCanvas.width;
       const H = hudCanvas.height;
       hudCtx.clearRect(0, 0, W, H);
+
+      const landmarks = state.latestLandmarks;
       if (!landmarks || !landmarks.length) return;
 
       const pts = landmarks[0];
-      const mapX = (nx) => (state.facingMode === 'user' ? (1 - nx) : nx) * W;
+      const mapX = (nx) => (state.facingMode === 'user' ? 1 - nx : nx) * W;
       const mapY = (ny) => ny * H;
+      const color = state.activeColor;
+      const mode = MESH_MODES[state.meshModeIdx];
 
+      // Bounding box calculation
       let minX = W, maxX = 0, minY = H, maxY = 0;
       for (let i = 0; i < pts.length; i++) {
         const px = mapX(pts[i].x);
@@ -942,40 +954,72 @@
         if (py > maxY) maxY = py;
       }
 
-      const pad = 22;
-      minX -= pad; maxX += pad; minY -= pad; maxY += pad;
-      const len = 22;
+      // Draw 3D Tessellation Wireframe Mesh (Batched for 60 FPS speed)
+      if (mode === 'FULL 3D' && FaceLandmarker.FACE_LANDMARKS_TESSELATION) {
+        hudCtx.strokeStyle = color + '36';
+        hudCtx.lineWidth = 0.8;
+        hudCtx.beginPath();
+        const edges = FaceLandmarker.FACE_LANDMARKS_TESSELATION;
+        for (let i = 0; i < edges.length; i++) {
+          const a = pts[edges[i].start];
+          const b = pts[edges[i].end];
+          if (a && b) {
+            hudCtx.moveTo(mapX(a.x), mapY(a.y));
+            hudCtx.lineTo(mapX(b.x), mapY(b.y));
+          }
+        }
+        hudCtx.stroke();
+      }
 
-      // Corner Reticle Brackets
-      hudCtx.strokeStyle = accentColor;
-      hudCtx.lineWidth = 2.5;
+      // Draw Glowing Eye, Iris & Lip Contours
+      if (mode !== 'OFF') {
+        const featureSets = [
+          FaceLandmarker.FACE_LANDMARKS_LEFT_EYE,
+          FaceLandmarker.FACE_LANDMARKS_RIGHT_EYE,
+          FaceLandmarker.FACE_LANDMARKS_LIPS,
+          FaceLandmarker.FACE_LANDMARKS_LEFT_IRIS,
+          FaceLandmarker.FACE_LANDMARKS_RIGHT_IRIS,
+        ];
+        hudCtx.strokeStyle = color + 'CC';
+        hudCtx.lineWidth = 1.4;
+        hudCtx.beginPath();
+        for (let s = 0; s < featureSets.length; s++) {
+          const set = featureSets[s];
+          if (!set) continue;
+          for (let i = 0; i < set.length; i++) {
+            const a = pts[set[i].start];
+            const b = pts[set[i].end];
+            if (a && b) {
+              hudCtx.moveTo(mapX(a.x), mapY(a.y));
+              hudCtx.lineTo(mapX(b.x), mapY(b.y));
+            }
+          }
+        }
+        hudCtx.stroke();
+      }
+
+      // Corner Biometric Target Brackets
+      const pad = 18;
+      minX -= pad; maxX += pad; minY -= pad; maxY += pad;
+      const len = 20;
+      hudCtx.strokeStyle = color;
+      hudCtx.lineWidth = 2.2;
       hudCtx.beginPath();
-      // Top-left
       hudCtx.moveTo(minX, minY + len); hudCtx.lineTo(minX, minY); hudCtx.lineTo(minX + len, minY);
-      // Top-right
       hudCtx.moveTo(maxX - len, minY); hudCtx.lineTo(maxX, minY); hudCtx.lineTo(maxX, minY + len);
-      // Bottom-left
       hudCtx.moveTo(minX, maxY - len); hudCtx.lineTo(minX, maxY); hudCtx.lineTo(minX + len, maxY);
-      // Bottom-right
       hudCtx.moveTo(maxX - len, maxY); hudCtx.lineTo(maxX, maxY); hudCtx.lineTo(maxX, maxY - len);
       hudCtx.stroke();
-
-      if (state.showMesh) {
-        hudCtx.fillStyle = accentColor + '88';
-        for (let i = 0; i < pts.length; i += 4) {
-          hudCtx.fillRect(mapX(pts[i].x) - 1, mapY(pts[i].y) - 1, 2, 2);
-        }
-      }
     }
 
     startBtn.addEventListener('click', async () => {
-      startBtn.textContent = 'LOADING 3D FACE ENGINE...';
+      startBtn.textContent = 'INITIALIZING 3D MESH...';
       try {
-        await startCamera();
-        const filesetResolver = await FilesetResolver.forVisionTasks(
+        await initCamera();
+        const vision = await FilesetResolver.forVisionTasks(
           'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
         );
-        faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
+        faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
           baseOptions: {
             modelAssetPath:
               'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
@@ -988,48 +1032,54 @@
 
         bootOverlay.style.display = 'none';
         state.running = true;
-        triggerRecalibration();
-        speakClear('Ramms Groups AI Expression Engine activated.', true);
-        loop();
+        triggerZeroCal();
+        speakText('Biometric affective engine online.', true);
+        startLoops();
       } catch (err) {
-        alert('Camera ya AI model load nahi ho paya. Internet aur camera permission check karein.');
+        alert('Camera ya AI model load nahi ho paya. Camera permission check karein.');
         startBtn.textContent = 'RETRY LAUNCH';
       }
     });
 
-    let lastVideoTime = -1;
-    let frames = 0;
-    let lastFpsTick = performance.now();
-
-    function loop() {
-      if (!state.running) return;
-      const now = performance.now();
-
-      frames++;
-      if (now - lastFpsTick >= 500) {
-        fpsBadge.textContent = `${Math.round((frames * 1000) / (now - lastFpsTick))} FPS`;
-        frames = 0;
-        lastFpsTick = now;
-      }
-
-      if (videoEl.readyState >= 2 && videoEl.currentTime !== lastVideoTime) {
-        lastVideoTime = videoEl.currentTime;
-        const results = faceLandmarker.detectForVideo(videoEl, now);
-
-        if (results.faceBlendshapes && results.faceBlendshapes.length > 0) {
-          faceBadge.textContent = '3D FACE LOCKED';
-          faceBadge.classList.add('badge-live');
-          evaluateExpressions(results.faceBlendshapes[0].categories);
-          const moodObj = MOODS.find((x) => x.id === state.confirmedMood);
-          drawBiometricOverlay(results.faceLandmarks, moodObj ? moodObj.color : '#38BDF8');
-        } else {
-          faceBadge.textContent = 'SCANNING FACE';
-          faceBadge.classList.remove('badge-live');
-          hudCtx.clearRect(0, 0, hudCanvas.width, hudCanvas.height);
+    function startLoops() {
+      // 1. Decoupled AI Detection Loop (Runs as fast as hardware allows without blocking 60FPS UI)
+      let lastVidTime = -1;
+      function aiLoop() {
+        if (!state.running) return;
+        const now = performance.now();
+        if (videoEl.readyState >= 2 && videoEl.currentTime !== lastVidTime) {
+          lastVidTime = videoEl.currentTime;
+          const res = faceLandmarker.detectForVideo(videoEl, now);
+          if (res.faceBlendshapes && res.faceBlendshapes.length > 0) {
+            faceBadge.textContent = '3D MESH LOCKED';
+            faceBadge.classList.add('badge-live');
+            state.latestLandmarks = res.faceLandmarks;
+            processTelemetry(res.faceBlendshapes[0].categories, res.faceLandmarks);
+          } else {
+            faceBadge.textContent = 'SCANNING';
+            faceBadge.classList.remove('badge-live');
+            state.latestLandmarks = null;
+          }
         }
+        setTimeout(aiLoop, 16);
       }
+      aiLoop();
 
-      requestAnimationFrame(loop);
+      // 2. Smooth 60 FPS Visual & Mesh Render Loop
+      let frames = 0;
+      let lastFpsTick = performance.now();
+      function renderLoop(now) {
+        if (!state.running) return;
+        frames++;
+        if (now - lastFpsTick >= 500) {
+          fpsBadge.textContent = `${Math.round((frames * 1000) / (now - lastFpsTick))} FPS`;
+          frames = 0;
+          lastFpsTick = now;
+        }
+        renderFaceOverlay();
+        requestAnimationFrame(renderLoop);
+      }
+      requestAnimationFrame(renderLoop);
     }
   </script>
 </body>
